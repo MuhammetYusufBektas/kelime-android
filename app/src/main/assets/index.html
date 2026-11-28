@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="tr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071a3d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Kelime Çalış</title>
+<style>
+:root{--bg:#071a3d;--c:#0f2a5c;--c2:#16377a;--t:#e8f1ff;--m:#8fb3ff;--a:#4fc3f7;--b:#1e6fe0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--t);padding-bottom:84px}
+body.wp{padding-bottom:170px}
+header{background:linear-gradient(135deg,#0b3d91,var(--b) 60%,var(--a));padding:calc(env(safe-area-inset-top) + 16px) 16px 16px;font-size:20px;font-weight:700}
+main{padding:14px;max-width:640px;margin:auto}
+.card{background:var(--c);border-radius:16px;padding:14px;margin-bottom:12px}
+button,.btn{background:linear-gradient(135deg,var(--b),var(--a));color:#fff;border:0;border-radius:12px;padding:12px 16px;font-size:16px;font-weight:600;display:inline-block}
+button.g{background:var(--c2);color:var(--m)}
+.chip{margin:4px 4px 0 0}.chip.sel{box-shadow:0 0 0 3px #4fc3f788}
+input[type=search]{width:100%;padding:12px;border:2px solid var(--c2);border-radius:12px;font-size:16px;background:var(--c);color:var(--t)}
+input[type=number],select{background:var(--c2);color:var(--t);border:0;border-radius:8px;padding:8px;font-size:16px}
+input[type=checkbox]{width:22px;height:22px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--c);border-top:1px solid var(--c2);padding-bottom:env(safe-area-inset-bottom);z-index:10}
+nav button{flex:1;background:none;color:var(--m);border-radius:0;padding:16px 0}nav button.on{color:var(--a);border-top:3px solid var(--a)}
+.flash{min-height:220px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:32px;font-weight:700;background:linear-gradient(135deg,var(--c),var(--c2))}
+.flash.back{color:var(--a)}.hid{display:none!important}.sm{font-size:13px;color:var(--m)}
+.w{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--c2)}.w span{text-align:right;color:var(--m)}
+.tag{font-size:11px;color:var(--a)}details summary{cursor:pointer;font-weight:700;font-size:17px}
+.tr{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--c2)}
+.pimg{width:100%;border-radius:10px;margin-top:10px}
+#wg{position:fixed;left:10px;right:10px;bottom:calc(64px + env(safe-area-inset-bottom));max-width:620px;margin:auto;background:linear-gradient(135deg,var(--b),#0b3d91);border-radius:16px;padding:10px 12px;display:flex;gap:10px;align-items:center;box-shadow:0 6px 20px #0008;z-index:20}
+#wg .wm{flex:1}#wg .wt{font-size:22px;font-weight:700}#wg .wt.wb{color:#bff}#wg .sm,#wg .tag{color:#cfe}
+#wg .wc{display:flex;flex-direction:column;gap:6px}#wg .wc button{padding:6px 12px}
+#vw{position:fixed;inset:0;background:#000e;z-index:50;touch-action:none;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#vi{max-width:100%;max-height:100%;transform-origin:center;user-select:none;-webkit-user-drag:none}
+.vbs{position:fixed;top:calc(env(safe-area-inset-top) + 10px);right:10px;display:flex;gap:8px}
+</style></head><body>
+<header>📘 Kelime Çalış</header>
+<main>
+<section id="p-study">
+  <div id="empty" class="card hid">Henüz kelime yok. <b>Kelimeler</b> sekmesinden PC uygulamasından aldığın dosyayı içe aktar.</div>
+  <div class="card"><b>Çalışma modu</b><div id="cats"></div></div>
+  <div id="panel" class="hid">
+    <div class="card tr"><span id="ptitle"></span><span><button class="g" id="dirb" data-a="dir"></button> <button data-a="start">▶ Başla</button></span></div>
+    <div id="deck" class="hid">
+      <div class="card flash" id="fc" data-a="flip"></div>
+      <p class="sm" id="cnt" style="text-align:center"></p>
+      <div style="display:flex;gap:8px"><button class="g" style="flex:1" data-a="again">🔁 Tekrar</button><button style="flex:1" data-a="ok">✅ Bildim</button></div>
+    </div>
+  </div>
+</section>
+<section id="p-words" class="hid">
+  <div class="card">
+    <label class="btn">📥 Kelimeleri içe aktar<input id="imp" type="file" accept=".json,application/json" hidden></label>
+    <p class="sm" id="meta"></p>
+    <div id="wvt" style="display:flex;gap:8px;margin-bottom:10px"></div>
+    <input type="search" id="q" placeholder="Kelime veya anlam ara..." enterkeyhint="done">
+  </div>
+  <div id="wl"></div>
+</section>
+<section id="p-set" class="hid"></section>
+</main>
+<div id="wg" class="hid"></div>
+<div id="vw" class="hid"><img id="vi" alt="Sayfa"><div class="vbs vb"><button class="g" data-a="vm">−</button><button class="g" data-a="vp">+</button><button data-a="vx">✕</button></div></div>
+<nav><button class="on" data-a="tab" data-t="study">🧠 Çalış</button><button data-a="tab" data-t="words">📚 Kelimeler</button><button data-a="tab" data-t="set">⚙️ Ayarlar</button></nav>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),fmt=s=>s.split(' | ').join(', ');
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const A={};
+let W=ld('kd_words',[]),PG=ld('kd_pages',[]),META=ld('kd_meta',{}),ST=Object.assign({on:false,iv:30,u:1,rev:0,notif:false,cats:[]},ld('kd_set',{})),WG=ld('kd_wg',{t:Date.now(),i:0});
+let sel=null,smode='c',deck=[],front=true,active=false,cur='study',rev=0,wv='p';
+/* ---- fotoğraflar: IndexedDB ---- */
+const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('kd',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>ok(r.result);r.onerror=()=>no()});
+const pget=async k=>{try{const d=await idb();return await new Promise(ok=>{const q=d.transaction('p').objectStore('p').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)})}catch(e){return null}};
+const pset=async m=>{const d=await idb();return new Promise((ok,no)=>{const t=d.transaction('p','readwrite'),s=t.objectStore('p');s.clear();for(const k in m)s.put(m[k],k);t.oncomplete=ok;t.onerror=no})};
+/* ---- sekmeler ---- */
+function tab(n){if(cur=='study'&&n!='study'&&!active)resetStudy();cur=n;
+  ['study','words','set'].forEach(t=>$('p-'+t).classList.toggle('hid',t!=n));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==n));
+  if(n=='study')chips();else if(n=='words')renderWords();else setUI()}
+A.tab=a=>tab(a.dataset.t);
+function cats(){const m=new Map();W.forEach(w=>m.set(w.cat||'Diğer',(m.get(w.cat||'Diğer')||0)+1));return[...m].sort((a,b)=>a[0].localeCompare(b[0],'tr'))}
+/* ---- çalışma ---- */
+function chips(){$('empty').classList.toggle('hid',W.length>0);
+  const b=(v,l,n)=>`<button class="chip ${sel===v?'sel':'g'}" data-a="pick" data-v="${esc(v)}">${esc(l)} (${n})</button>`,
+  m=(v,l)=>`<button style="flex:1" class="${smode==v?'':'g'}" data-a="mode" data-v="${v}">${l}</button>`;
+  $('cats').innerHTML=W.length?`<div style="display:flex;gap:8px;margin:8px 0">${m('c','🗂 Gruplara göre')}${m('p','📄 Sayfalara göre')}</div>`+b('','Tüm kelimeler',W.length)+(smode=='p'?PG.map(p=>b(p.id,p.name+(p.date?' · '+p.date:''),p.words.length)):cats().map(c=>b(c[0],c[0],c[1]))).join(''):'<p class="sm">—</p>';
+  if(sel===null)$('panel').classList.add('hid')}
+const dl=()=>{$('dirb').textContent=rev?'TR → EN':'EN → TR'};
+const sub=()=>!sel?W:smode=='p'?(PG.find(p=>p.id===sel)||{words:[]}).words:W.filter(w=>(w.cat||'Diğer')==sel);
+A.mode=a=>{smode=a.dataset.v;sel=null;active=false;deck=[];$('deck').classList.add('hid');chips()};
+A.pick=a=>{sel=a.dataset.v;active=false;chips();$('deck').classList.add('hid');dl();$('panel').classList.remove('hid');
+  const p=smode=='p'&&sel&&PG.find(x=>x.id===sel);$('ptitle').innerHTML=`<b>${esc(sel?(p?p.name:sel):'Tüm kelimeler')}</b> · ${sub().length} kelime`};
+function resetStudy(){sel=null;deck=[];active=false;$('panel').classList.add('hid');$('deck').classList.add('hid');chips()}
+A.start=()=>{deck=[...sub()].sort(()=>Math.random()-.5);if(!deck.length)return;active=true;$('deck').classList.remove('hid');show(true)};
+function show(f){front=f;if(!deck.length)return;const c=deck[0],e=$('fc');
+  e.textContent=(f?!rev:rev)?c.en:fmt(c.tr);e.classList.toggle('back',!f);$('cnt').textContent=deck.length+' kart kaldı · '+(c.cat||'Diğer')}
+A.dir=()=>{rev^=1;dl();if(deck.length)show(true)};
+A.flip=()=>{if(deck.length)show(!front)};
+function nxt(ok){if(!deck.length)return;const c=deck.shift();if(!ok)deck.push(c);
+  if(!deck.length){active=false;$('fc').textContent='🎉 Bitti!';$('fc').classList.remove('back');$('cnt').textContent='';return}show(true)}
+A.ok=()=>nxt(true);A.again=()=>nxt(false);
+/* ---- istatistik ---- */
+function stats(ws){const m=new Map();let k=0,mu=0;
+  ws.forEach(w=>{const t=w.tr.split(' | ').map(x=>x.trim().toLocaleLowerCase('tr')).filter(Boolean);k+=t.length;if(t.length>1)mu++;
+    t.forEach(x=>{if(!m.has(x))m.set(x,new Set());m.get(x).add(w.en.toLocaleLowerCase('en'))})});
+  const sh=[...m].filter(x=>x[1].size>1),inv=new Set();sh.forEach(x=>x[1].forEach(e=>inv.add(e)));
+  return `<p class="sm">📄 <b>${ws.length}</b> kelime · <b>${k}</b> anlam (<b>${m.size}</b> farklı)${mu?` · ${mu} kelimenin birden çok anlamı var`:''}</p><p class="sm">🔁 Aynı anlamı paylaşan: <b>${sh.length}</b> anlam (${inv.size} kelime)${sh.length?'<br>'+sh.map(x=>esc(x[0])+' ← '+esc([...x[1]].join(', '))).join('<br>'):''}</p>`}
+/* ---- kelimeler sekmesi ---- */
+const wrow=(w,c)=>`<div class="w"><b>${esc(w.en)}</b><span>${esc(fmt(w.tr))}${c?`<br><i class="tag">${esc(w.cat||'Diğer')}</i>`:''}</span></div>`;
+function renderWords(){const q=$('q').value.trim().toLocaleLowerCase('tr'),hit=w=>!q||(w.en+' '+w.tr).toLocaleLowerCase('tr').includes(q);let h='',n=0;
+  $('wvt').innerHTML=[['p','📄 Sayfalar'],['c','🗂 Gruplar']].map(x=>`<button style="flex:1" class="${wv==x[0]?'':'g'}" data-a="wview" data-v="${x[0]}">${x[1]}</button>`).join('');
+  if(wv=='p')PG.forEach(p=>{const a=p.words.filter(hit);if(!a.length)return;n++;
+    h+=`<details class="card"><summary>${esc(p.name)} <small class="sm">· ${a.length} kelime${p.date?' · '+esc(p.date):''}</small></summary>${stats(p.words)}${a.map(w=>wrow(w,1)).join('')}<div class="ph" data-p="${esc(p.id)}"></div></details>`});
+  else{const g=new Map();W.forEach(w=>{if(!hit(w))return;const c=w.cat||'Diğer';if(!g.has(c))g.set(c,[]);g.get(c).push(w)});
+    [...g].sort((a,b)=>a[0].localeCompare(b[0],'tr')).forEach(([c,a])=>{n++;h+=`<details class="card"><summary>${esc(c)} <small class="sm">· ${a.length} kelime</small></summary>${stats(a)}${a.map(w=>wrow(w,0)).join('')}</details>`})}
+  $('wl').innerHTML=h||'<p class="sm">Gösterilecek kelime yok.</p>';
+  if(q&&n<=3)document.querySelectorAll('#wl details').forEach(d=>d.open=true);
+  $('meta').textContent=W.length?`${W.length} kelime · ${PG.length} sayfa kayıtlı`+(META.date?` · dosya tarihi: ${META.date}`:''):'Henüz kelime yok.';loadPh()}
+A.wview=a=>{wv=a.dataset.v;renderWords()};
+$('q').oninput=renderWords;
+function loadPh(){document.querySelectorAll('#wl details[open] .ph:not([data-l])').forEach(async d=>{d.dataset.l=1;const s=await pget(d.dataset.p);
+  d.innerHTML=s?`<img src="${s}" class="pimg" data-a="zoom" alt="Sayfa"><p class="sm">🔍 Büyütmek için fotoğrafa dokun</p>`:'<p class="sm">Bu sayfanın fotoğrafı yok.</p>'})}
+$('wl').addEventListener('toggle',loadPh,true);
+/* ---- fotoğraf yakınlaştırma ---- */
+let Z={s:1,x:0,y:0},PT=new Map(),d0=1,s0=1,lt=0;const vw=$('vw'),vi=$('vi');
+const ap=()=>{vi.style.transform=`translate(${Z.x}px,${Z.y}px) scale(${Z.s})`},dist=()=>{const p=[...PT.values()];return Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1])||1};
+function zoomAt(ns,cx,cy){ns=Math.min(6,Math.max(1,ns));const px=cx-innerWidth/2,py=cy-innerHeight/2,r=ns/Z.s;Z.x=(Z.x-px)*r+px;Z.y=(Z.y-py)*r+py;Z.s=ns;if(ns==1)Z.x=Z.y=0;ap()}
+A.zoom=a=>{vi.src=a.src;Z={s:1,x:0,y:0};ap();vw.classList.remove('hid')};
+A.vx=()=>vw.classList.add('hid');A.vp=()=>zoomAt(Z.s*1.5,innerWidth/2,innerHeight/2);A.vm=()=>zoomAt(Z.s/1.5,innerWidth/2,innerHeight/2);
+vw.addEventListener('pointerdown',e=>{if(e.target.closest('.vb'))return;PT.set(e.pointerId,[e.clientX,e.clientY]);vw.setPointerCapture(e.pointerId);
+  if(PT.size==2){d0=dist();s0=Z.s}else{const n=Date.now();if(n-lt<300)zoomAt(Z.s>1?1:2.5,e.clientX,e.clientY);lt=n}});
+vw.addEventListener('pointermove',e=>{const p=PT.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];PT.set(e.pointerId,[e.clientX,e.clientY]);
+  if(PT.size==2){const q=[...PT.values()];zoomAt(s0*dist()/d0,(q[0][0]+q[1][0])/2,(q[0][1]+q[1][1])/2)}else if(Z.s>1){Z.x+=dx;Z.y+=dy;ap()}});
+['pointerup','pointercancel'].forEach(t=>vw.addEventListener(t,e=>PT.delete(e.pointerId)));
+vw.addEventListener('wheel',e=>{e.preventDefault();zoomAt(Z.s*(e.deltaY<0?1.2:1/1.2),e.clientX,e.clientY)},{passive:false});
+/* ---- widget ---- */
+const ivMs=()=>Math.max(1,ST.iv)*ST.u*60000;
+const wsync=()=>{if(window.Android)try{Android.setWidget(JSON.stringify({on:ST.on,iv:ivMs(),rev:ST.rev,t:WG.t,i:WG.i,L:wlist().map(w=>({en:w.en,tr:fmt(w.tr),cat:w.cat||'Diğer'}))}))}catch(e){}},
+wpull=()=>{if(window.Android)try{const p=JSON.parse(Android.getPos());if(p.t){WG={t:p.t,i:p.i};sv('kd_wg',WG)}}catch(e){}};
+function wlist(){const cs=ST.cats.filter(c=>W.some(w=>(w.cat||'Diğer')==c));const L=(cs.length?cs:cats().map(c=>c[0])).flatMap(c=>W.filter(w=>(w.cat||'Diğer')==c));return L}
+const wcur=L=>L.length?((WG.i+Math.floor((Date.now()-WG.t)/ivMs()))%L.length+L.length)%L.length:-1;
+let wShown=-2,wRev=false,wDis=false;
+function notify(w){if(!('Notification' in window)||Notification.permission!='granted')return;
+  navigator.serviceWorker.ready.then(r=>r.showNotification(ST.rev?fmt(w.tr):w.en,{body:'Anlamı için uygulamayı aç',tag:'kw',renotify:true,icon:'icon-192.png'})).catch(()=>{})}
+function wtick(){const g=$('wg');if(window.Android){g.classList.add('hid');document.body.classList.remove('wp');return}const L=ST.on?wlist():[],i=wcur(L);
+  if(i<0){g.classList.add('hid');document.body.classList.remove('wp');return}
+  if(i!==wShown){if(wShown!==-2&&ST.notif)notify(L[i]);wShown=i;wRev=false;wDis=false}
+  g.classList.toggle('hid',wDis);document.body.classList.toggle('wp',!wDis);if(wDis)return;
+  const w=L[i],f=ST.rev?fmt(w.tr):w.en,bk=ST.rev?w.en:fmt(w.tr),iv=ivMs(),r=Math.ceil((iv-(Date.now()-WG.t)%iv)/60000);
+  g.innerHTML=`<div class="wm" data-a="wflip"><div class="tag">${esc(w.cat||'Diğer')} · ${i+1}/${L.length}</div><div class="wt ${wRev?'wb':''}">${esc(wRev?bk:f)}</div><div class="sm">${wRev?'':'Anlamı için dokun · '}⏱ ${r>=60?Math.round(r/6)/10+' sa':r+' dk'}</div></div><div class="wc"><button data-a="wnext">⏭</button><button class="g" data-a="wx">✕</button></div>`}
+A.wflip=()=>{wRev=!wRev;wtick()};A.wx=()=>{wDis=true;wtick()};
+A.wnext=()=>{const i=wcur(wlist());if(i<0)return;WG={t:Date.now(),i:i+1};sv('kd_wg',WG);wShown=-2;wsync();wtick()};
+A.wcat=a=>{const v=a.dataset.v,i=ST.cats.indexOf(v);if(i<0)ST.cats.push(v);else ST.cats.splice(i,1);WG={t:Date.now(),i:0};sv('kd_wg',WG);sv('kd_set',ST);wShown=-2;wsync();setUI();wtick()};
+function setUI(){const ch=cats().map(c=>{const k=ST.cats.indexOf(c[0]);return `<button class="chip ${k<0?'g':'sel'}" data-a="wcat" data-v="${esc(c[0])}">${k<0?'':(k+1)+'· '}${esc(c[0])} (${c[1]})</button>`}).join('');
+  $('p-set').innerHTML=`<div class="card"><b>🔔 Kelime widget'ı</b>
+  <label class="row"><span>Widget açık</span><input type="checkbox" data-c="on" ${ST.on?'checked':''}></label>
+  <label class="row"><span>Yeni kelime her</span><span><input type="number" inputmode="numeric" min="1" max="999" value="${ST.iv}" data-c="iv" style="width:70px"> <select data-c="u"><option value="1" ${ST.u==1?'selected':''}>dakika</option><option value="60" ${ST.u==60?'selected':''}>saat</option></select></span></label>
+  <label class="row"><span>Gösterim</span><select data-c="rev"><option value="0" ${ST.rev?'':'selected'}>EN → TR</option><option value="1" ${ST.rev?'selected':''}>TR → EN</option></select></label>
+  ${window.Android?'':`<label class="row"><span>Bildirim olarak da gönder</span><input type="checkbox" data-c="notif" ${ST.notif?'checked':''}></label>`}
+  <p class="sm">Gruplar: dokunma sırası = soru sırası (1, 2, 3…). Hiçbiri seçilmezse tüm gruplar sırayla gelir.</p>${ch||'<p class="sm">Önce kelime içe aktar.</p>'}
+  <p><button data-a="wnext">⏭ Şimdi sonraki kelimeye geç</button></p>
+  <p class="sm">${window.Android?"✅ Widget telefonun ana ekranında: ana ekrana uzun bas → Widget'lar → Kelime Çalış. Dokununca anlam görünür, ⏭ sonraki kelimeye geçer. Buradaki ayarlar widget'a otomatik uygulanır.":"ℹ️ Widget uygulama açıkken görünür. Uygulama kapalıyken sıra zamana göre ilerler; açtığında doğru kelimeyi gösterir. Widget'a dokununca anlam görünür, ⏭ ile sonraki kelimeye geçilir, ✕ ile bu kelime için gizlenir."}</p></div>`}
+document.addEventListener('change',e=>{const t=e.target,k=t.dataset.c;if(!k)return;
+  if(k=='iv'||k=='u'){const i=wcur(wlist());WG={t:Date.now(),i:Math.max(i,0)};sv('kd_wg',WG)}
+  ST[k]=t.type=='checkbox'?t.checked:(k=='rev'?+t.value:Math.max(1,+t.value||1));
+  if(k=='notif'&&t.checked&&'Notification' in window&&Notification.permission=='default')Notification.requestPermission();
+  sv('kd_set',ST);wsync();wtick()});
+/* ---- içe aktarma ---- */
+$('imp').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+  try{const d=JSON.parse(await f.text()),ok=w=>w&&w.en&&w.tr,mp=w=>({en:String(w.en),tr:String(w.tr),cat:w.cat||'Diğer',topic:w.topic||'Genel'}),a=(d.words||d).filter(ok).map(mp);
+    if(!a.length)throw 0;
+    let P=(d.pages||[]).map(p=>({id:String(p.id),name:p.name||'Sayfa',date:p.date||'',words:(p.words||[]).filter(ok).map(mp)})).filter(p=>p.words.length);
+    if(!P.length){const m={};a.forEach(w=>(m[w.topic]=m[w.topic]||{id:'t'+Object.keys(m).length,name:w.topic,date:'',words:[]}).words.push(w));P=Object.values(m)}
+    if(W.length&&!confirm(`Telefondaki ${W.length} kelime silinip dosyadaki ${a.length} kelime (${P.length} sayfa) yüklenecek. Devam?`))return;
+    const ph={};(d.pages||[]).forEach(p=>{if(p.photo)ph[String(p.id)]=p.photo});
+    await pset(ph);W=a;PG=P;META={date:d.exported||''};
+    localStorage.setItem('kd_words',JSON.stringify(W));localStorage.setItem('kd_pages',JSON.stringify(PG));localStorage.setItem('kd_meta',JSON.stringify(META));
+    sel=null;active=false;WG={t:Date.now(),i:0};sv('kd_wg',WG);wShown=-2;
+    alert(`✅ ${a.length} kelime, ${P.length} sayfa, ${Object.keys(ph).length} fotoğraf yüklendi.`);renderWords();chips();wsync();wtick()}
+  catch(x){alert('Dosya okunamadı veya kaydedilemedi. PC uygulamasından indirdiğin kelimeler.json dosyasını seç.')}
+  e.target.value=''};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(a&&A[a.dataset.a])A[a.dataset.a](a,e)});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();e.target.blur()}});
+document.addEventListener('visibilitychange',()=>{wpull();wtick()});setInterval(wtick,15000);
+wpull();wsync();chips();dl();wtick();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>

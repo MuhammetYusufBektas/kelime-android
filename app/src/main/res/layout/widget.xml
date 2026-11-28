@@ -1,0 +1,14 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal"
+    android:gravity="center_vertical" android:padding="14dp" android:background="@drawable/widget_bg">
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+        <TextView android:id="@+id/cat" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textSize="12sp" android:textColor="#BFEFFF" android:maxLines="1"/>
+        <TextView android:id="@+id/word" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textSize="24sp" android:textStyle="bold" android:textColor="#FFFFFF" android:maxLines="3"/>
+        <TextView android:id="@+id/hint" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textSize="12sp" android:textColor="#CFE8FF" android:maxLines="1"/>
+    </LinearLayout>
+    <TextView android:id="@+id/next" android:layout_width="46dp" android:layout_height="46dp" android:gravity="center"
+        android:text="⏭" android:textSize="20sp" android:textColor="#FFFFFF" android:background="@drawable/btn_bg"/>
+</LinearLayout>
